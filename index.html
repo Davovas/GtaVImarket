@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI STORE — Merch Drop</title>
+    <style>
+        :root {
+            --bg-main: #07070a;
+            --bg-elevated: #0e0e14;
+            --bg-card: rgba(18, 18, 26, 0.88);
+            --bg-input: #161620;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-primary: #f5f5f7;
+            --text-secondary: #9a9aa8;
+            --accent-pink: #ff007f;
+            --accent-pink-hover: #e00070;
+            --accent-cyan: #00eaff;
+            --accent-violet: #7c3aed;
+            --wb-purple: #a73bfe;
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Arial', sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(255, 0, 127, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 10%, rgba(0, 234, 255, 0.11), transparent 40%),
+                radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.12), transparent 50%);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-block { display: flex; align-items: center; gap: 12px; }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-violet));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: -0.5px;
+            box-shadow: 0 6px 24px rgba(255, 0, 127, 0.35);
+        }
+
+        .brand-titles { display: flex; flex-direction: column; }
+
+        h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .lang-select {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .lang-select:hover, .lang-select:focus {
+            border-color: var(--accent-pink);
+            background: rgba(255, 0, 127, 0.1);
+        }
+
+        .lang-select option { background: #12121a; color: var(--text-primary); }
+
+        .cart-open-btn {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .cart-open-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 234, 255, 0.08);
+            color: var(--accent-cyan);
+        }
+
+        .cart-badge {
+            background: var(--accent-pink);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .hero { max-width: 1280px; width: 100%; padding: 36px 24px 12px; }
+
+        .hero-box {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.12), rgba(124, 58, 237, 0.1) 50%, rgba(0, 234, 255, 0.08));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-cyan);
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+        .hero p { margin: 0; color: var(--text-secondary); font-size: 0.98rem; max-width: 580px; line-height: 1.5; }
+        .hero-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+
+        .stat-item {
+            background: rgba(10, 10, 15, 0.65);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            min-width: 120px;
+        }
+
+        .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); }
+        .stat-lbl { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+
+        .toolbar {
+            max-width: 1280px;
+            width: 100%;
+            padding: 20px 24px 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .filter-btn {
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+        .filter-btn.active { background: var(--text-primary); color: var(--bg-main); border-color: var(--text-primary); }
+
+        .search-wrap { position: relative; min-width: 240px; flex: 0 1 300px; }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 14px;
+            margin: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus { border-color: var(--accent-pink); }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            padding: 20px 24px 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 26px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 127, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 0, 127, 0.12);
+        }
+
+        .img-box {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: linear-gradient(145deg, #161622, #0d0d14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .product-card:hover .img-box img { transform: scale(1.03); }
+
+        .img-placeholder {
+            color: rgba(255, 0, 127, 0.55);
+            font-weight: 800;
+            font-size: 2.1rem;
+            letter-spacing: 3px;
+            user-select: none;
+        }
+
+        .info { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 14px; }
+        .category { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--accent-cyan); margin-bottom: 6px; }
+        .info h3 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+        .product-desc { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.48; color: var(--text-secondary); }
+        .variant-block { margin-top: 14px; }
+        .variant-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-secondary); margin-bottom: 7px; display: block; }
+        .size-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+        .size-pill {
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .size-pill:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+        .size-pill.active { background: rgba(255, 0, 127, 0.18); border-color: var(--accent-pink); color: #fff; box-shadow: 0 0 12px rgba(255, 0, 127, 0.25); }
+
+        .model-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .model-select:focus { border-color: var(--accent-pink); }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .price { font-size: 1.45rem; color: var(--text-primary); font-weight: 800; letter-spacing: -0.02em; }
+        .stock-tag { font-size: 0.75rem; color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+        .card-actions { display: flex; gap: 10px; }
+
+        .cart-add-btn {
+            flex: 1;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+        }
+
+        .cart-add-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0, 234, 255, 0.08); }
+
+        .buy-btn {
+            flex: 1;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, var(--accent-pink), #c80064);
+            border: none;
+            color: white;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 18px rgba(255, 0, 127, 0.28);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buy-btn:hover { background: linear-gradient(135deg, #ff1a8c, var(--accent-pink-hover)); box-shadow: 0 8px 24px rgba(255, 0, 127, 0.42); }
+        .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+        .buy-btn.full-width { width: 100%; }
+
+        .tg-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px 14px;
+            background: rgba(0, 234, 255, 0.1);
+            border: 1px solid rgba(0, 234, 255, 0.35);
+            color: var(--accent-cyan);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tg-btn:hover {
+            background: rgba(0, 234, 255, 0.18);
+            border-color: var(--accent-cyan);
+        }
+
+        .card-box {
+            background: linear-gradient(135deg, rgba(0, 234, 255, 0.08), rgba(255, 0, 127, 0.08));
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-box-title {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-number-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 3, 7, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: #101018;
+            padding: 26px;
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            position: relative;
+        }
+
+        .modal-content.wb-cart-modal { max-width: 520px; background: #12111a; border-color: rgba(167, 59, 254, 0.35); }
+        .close { position: absolute; top: 14px; right: 18px; color: var(--text-secondary); font-size: 24px; cursor: pointer; line-height: 1; transition: color 0.2s ease; }
+        .close:hover { color: var(--text-primary); }
+
+        .order-summary-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        .order-note {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.45;
+        }
+
+        .wb-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-right: 24px; }
+        .wb-title { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--text-primary); }
+        .wb-count-pill { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+
+        .wb-select-all-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .wb-check-label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-primary); margin: 0; user-select: none; }
+        .wb-checkbox { width: 19px; height: 19px; margin: 0; accent-color: var(--wb-purple); cursor: pointer; flex-shrink: 0; }
+
+        .wb-item-card {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: rgba(24, 23, 34, 0.9);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .wb-item-card.unchecked { opacity: 0.58; }
+        .wb-thumb { width: 64px; height: 84px; border-radius: 10px; object-fit: cover; background: #1c1b29; border: 1px solid var(--border-subtle); flex-shrink: 0; }
+        .wb-thumb-fallback { width: 64px; height: 84px; border-radius: 10px; background: #1c1b29; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: var(--accent-pink); flex-shrink: 0; }
+        .wb-item-body { flex: 1; min-width: 0; }
+        .wb-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .wb-item-price { font-size: 1.08rem; font-weight: 800; color: var(--text-primary); }
+        .wb-item-unit { font-size: 0.76rem; color: var(--text-secondary); margin-left: 6px; }
+        .wb-item-title { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); margin-top: 3px; }
+        .wb-item-meta { font-size: 0.78rem; color: var(--accent-cyan); margin-top: 3px; font-weight: 600; }
+        .wb-item-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .wb-delivery-note { font-size: 0.74rem; color: #4ade80; font-weight: 600; }
+
+        .qty-controls { display: flex; align-items: center; gap: 6px; background: var(--bg-input); border: 1px solid var(--border-strong); border-radius: 9px; padding: 2px 6px; }
+        .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: none; background: transparent; color: var(--text-primary); font-weight: 800; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .qty-btn:hover { color: var(--accent-pink); }
+        .qty-val { min-width: 18px; text-align: center; font-size: 0.88rem; font-weight: 700; }
+        .remove-btn { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.15rem; padding: 2px 6px; line-height: 1; border-radius: 6px; }
+        .remove-btn:hover { color: #fb7185; background: rgba(251, 113, 133, 0.1); }
+
+        .wb-summary-box { margin-top: 14px; background: rgba(24, 23, 34, 0.95); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 16px; }
+        .wb-summary-row { display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px; }
+        .wb-summary-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.25rem; font-weight: 800; color: var(--text-primary); padding-top: 10px; margin-top: 6px; margin-bottom: 14px; border-top: 1px solid var(--border-subtle); }
+        .wb-summary-total span:last-child { color: var(--accent-cyan); }
+
+        .wb-checkout-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--wb-purple), var(--accent-pink));
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 8px 24px rgba(167, 59, 254, 0.35);
+        }
+
+        .wb-checkout-btn:hover:not(:disabled) { opacity: 0.95; transform: translateY(-1px); }
+        .wb-checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+        .empty-cart { text-align: center; color: var(--text-secondary); padding: 32px 0; font-size: 0.95rem; }
+
+        @media (max-width: 640px) {
+            .hero-box { padding: 22px; }
+            .search-wrap { flex: 1 1 100%; min-width: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand-block">
+            <div class="brand-mark">VI</div>
+            <div class="brand-titles">
+                <h1>GTA VI STORE</h1>
+                <span class="brand-sub" id="brandSub">Vice City Merch Drop</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="hy">🇦🇲 Հայերեն</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="it">🇮🇹 Italiano</option>
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="ar">🇦🇪 العربية</option>
+                <option value="kk">🇰🇿 Қазақша</option>
+                <option value="pt">🇧🇷 Português</option>
+            </select>
+            <button class="cart-open-btn" onclick="openCart()">
+                <span id="cartBtnLabel">Корзина</span> <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-box">
+        <div>
+            <span class="hero-tag" id="heroTag">Leonida Edition</span>
+            <h2 id="heroTitle">Мерч и коллекционные дропы из мира Vice City</h2>
+            <p id="heroDesc">Лимитированная линейка одежды, аксессуаров и предметов интерьера с быстрым переходом к переводу и связи в Telegram.</p>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-val">1.2B+</div>
+                <div class="stat-lbl" id="statFansLabel">Фанатов франшизы</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">24/7</div>
+                <div class="stat-lbl" id="statDropLabel">Глобальный дроп</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="toolbar">
+    <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="all" onclick="setCategory('all', this)">Все товары</button>
+        <button class="filter-btn" data-category="Одежда" onclick="setCategory('Одежда', this)">Одежда</button>
+        <button class="filter-btn" data-category="Аксессуары" onclick="setCategory('Аксессуары', this)">Аксессуары</button>
+        <button class="filter-btn" data-category="Для телефона" onclick="setCategory('Для телефона', this)">Для телефона</button>
+        <button class="filter-btn" data-category="Головные уборы" onclick="setCategory('Головные уборы', this)">Головные уборы</button>
+        <button class="filter-btn" data-category="Интерьер" onclick="setCategory('Интерьер', this)">Интерьер</button>
+    </div>
+    <div class="search-wrap">
+        <input type="search" class="search-input" id="searchInput" placeholder="Поиск по каталогу..." oninput="renderProducts()">
+    </div>
+</div>
+
+<div class="container" id="productsGrid"></div>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content wb-cart-modal">
+        <span class="close" onclick="closeCart()">&times;</span>
+        <div class="wb-header">
+            <h2 class="wb-title" id="wbModalTitle">Корзина</h2>
+            <span class="wb-count-pill" id="wbItemsCountText">0 товаров</span>
+        </div>
+
+        <div class="wb-select-all-bar" id="wbSelectAllBar" style="display:none;">
+            <label class="wb-check-label">
+                <input type="checkbox" class="wb-checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this.checked)">
+                <span id="wbSelectAllLabel">Выбрать все</span>
+            </label>
+            <span style="color: var(--text-secondary); font-size: 0.78rem;" id="wbSelectedHint">Выбрано: 0 шт.</span>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="wb-summary-box">
+            <div class="wb-summary-row">
+                <span id="wbSummaryItemsLabel">Товары (<span id="wbSummaryCount">0</span> шт.)</span>
+                <span id="wbSubtotal">$0.00</span>
+            </div>
+            <div class="wb-summary-row">
+                <span id="wbDeliveryLabel">Доставка</span>
+                <span id="wbFreeDeliveryValue" style="color: #4ade80; font-weight: 700;">Бесплатно</span>
+            </div>
+            <div class="wb-summary-total">
+                <span id="wbTotalLabel">Итого к оплате</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="wb-checkout-btn" id="checkoutCartBtn" onclick="checkoutCart()">Перейти к оплате</button>
+        </div>
+    </div>
+</div>
+
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="payModalTitle" style="text-align:center; color:#ff007f; margin-top:0;">Оплата и связь</h2>
+        <div class="order-summary-box">
+            <div id="productName" style="font-weight:700;"></div>
+            <div class="order-note" id="payNoteText">Скопируйте номер карты Telcell / AEB Visa и напишите в Telegram @Towmasyannn после перевода или для уточнения деталей.</div>
+        </div>
+
+        <div class="card-box">
+            <div class="card-box-title" id="cardLabel">Карта Telcell / AEB Visa</div>
+            <div class="card-number-row">
+                <span id="cardNumberText">4809 4800 0245 9781</span>
+                <button type="button" class="copy-btn" id="copyCardBtn" onclick="copyCardNumber()">Копировать</button>
+            </div>
+        </div>
+
+        <a id="tgContactBtn" class="tg-btn" href="https://t.me/Towmasyannn" target="_blank" rel="noopener noreferrer">Написать в Telegram (@Towmasyannn)</a>
+    </div>
+</div>
+
+<script>
+    const CARD_NUMBER = '4809 4800 0245 9781';
+    const TG_USERNAME = 'Towmasyannn';
+
+    const i18n = {
+        ru: {
+            brandSub: 'Vice City Merch Drop',
+            cart: 'Корзина',
+            heroTag: 'Leonida Edition',
+            heroTitle: 'Мерч и коллекционные дропы из мира Vice City',
+            heroDesc: 'Лимитированная линейка одежды, аксессуаров и предметов интерьера с быстрым переходом к переводу и связи в Telegram.',
+            statFans: 'Фанатов франшизы',
+            statDrop: 'Глобальный дроп',
+            catAll: 'Все товары',
+            catClothing: 'Одежда',
+            catAccessories: 'Аксессуары',
+            catPhone: 'Для телефона',
+            catHats: 'Головные уборы',
+            catDecor: 'Интерьер',
+            searchPlaceholder: 'Поиск по каталогу...',
+            inStock: 'В наличии',
+            addToCart: 'В корзину',
+            buy: 'Купить',
+            nothingFound: 'По вашему запросу ничего не найдено',
+            cartEmpty: 'Корзина пуста — добавьте товары из каталога',
+            selectAll: 'Выбрать все',
+            selectedCount: (n) => `Выбрано: ${n} шт.`,
+            summaryItems: (n) => `Товары (${n} шт.)`,
+            delivery: 'Доставка',
+            free: 'Бесплатно',
+            totalToPay: 'Итого к оплате',
+            checkoutBtn: 'Перейти к оплате',
+            deliveryWarehouse: 'Доставка со склада',
+            perUnit: 'шт.',
+            itemsWord: (n) => {
+                const m10 = n % 10, m100 = n % 100;
+                if (m10 === 1 && m100 !== 11) return `${n} товар`;
+                if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} товара`;
+                return `${n} товаров`;
+            },
+            payTitle: 'Оплата и связь',
+            payNote: 'Скопируйте номер карты Telcell / AEB Visa и напишите в Telegram @Towmasyannn после перевода или для уточнения деталей.',
+            cardLabel: 'Карта Telcell / AEB Visa',
+            copyBtn: 'Копировать',
+            copiedBtn: 'Скопировано',
+            tgBtn: 'Написать в Telegram (@Towmasyannn)',
+            orderPrefix: 'Заказ: ',
+            totalLabel: 'Итого',
+            sizeLabel: 'Размер одежды',
+            capSizeLabel: 'Размер кепки',
+            phoneModelLabel: 'Модель телефона',
+            products: {
+                1: { title: 'Кружка Vice City', desc: 'Керамическая кружка объёмом 330 мл с панорамным закатом Vice City. Устойчивый глянцевый принт не тускнеет со временем.' },
+                2: { title: 'Худи Leonidas', desc: 'Плотный 100% хлопок премиум-качества. Мягкий начёс внутри, глубокий удобный капюшон, эластичные манжеты и фирменный принт Leonidas.' },
+                3: { title: 'Чехол Lucia', desc: 'Тонкий и лёгкий противоударный чехол с усиленным бортиком для защиты блока камер и насыщенным UV-принтом Lucia.' },
+                4: { title: 'Футболка Neon Sunset', desc: '100% дышащий хлопок свободного кроя с детализированным неоновым принтом ночного Vice City. Не садится после стирки.' },
+                5: { title: 'Кепка Ocean Beach', desc: 'Лёгкая хлопковая бейсболка с объёмной неоновой вышивкой Ocean Beach, логотипом VI сбоку и металлической застёжкой для регулировки.' },
+                6: { title: 'Постер GTA VI Collector', desc: 'Коллекционный интерьерный постер формата 50×70 см. Плотная мелованная бумага с высокой чёткостью и насыщенной цветопередачей.' }
+            }
+        },
+        hy: {
+            brandSub: 'Vice City Merch Drop',
+            cart: 'Զամբյուղ',
+            heroTag: 'Leonida Edition',
+            heroTitle: 'Մերչ և կոլեկցիոն իրեր Vice City աշխարհից',
+            heroDesc: 'Հագուստի, աքսեսուարների և ինտերիերի սահմանափակ շարք՝ քարտի տվյալներով և Telegram կապով։',
+            statFans: 'Երկրպագուներ',
+            statDrop: 'Գլոբալ դրոփ',
+            catAll: 'Բոլոր ապրանքները',
+            catClothing: 'Հագուստ',
+            catAccessories: 'Աքսեսուարներ',
+            catPhone: 'Հեռախոսի համար',
+            catHats: 'Գլխարկներ',
+            catDecor: 'Ինտերիեր',
+            searchPlaceholder: 'Որոնում կատալոգում...',
+            inStock: 'Առկա է',
+            addToCart: 'Զամբյուղ',
+            buy: 'Գնել',
+            nothingFound: 'Ձեր հարցումով ոչինչ չի գտնվել',
+            cartEmpty: 'Զամբյուղը դատարկ է՝ ավելացրեք ապրանքներ կատալոգից',
+            selectAll: 'Նշել բոլորը',
+            selectedCount: (n) => `Ընտրված է՝ ${n} հատ`,
+            summaryItems: (n) => `Ապրանքներ (${n} հատ)`,
+            delivery: 'Առաքում',
+            free: 'Անվճար',
+            totalToPay: 'Վճարման ենթակա',
+            checkoutBtn: 'Անցնել վճարման',
+            deliveryWarehouse: 'Առաքում պահեստից',
+            perUnit: 'հատ',
+            itemsWord: (n) => `${n} ապրանք`,
+            payTitle: 'Վճարում և կապ',
+            payNote: 'Պատճենեք Telcell / AEB Visa քարտի համարը և գրեք @Towmasyannn Telegram-ում։',
+            cardLabel: 'Քարտ՝ Telcell / AEB Visa',
+            copyBtn: 'Պատճենել',
+            copiedBtn: 'Պատճենված է',
+            tgBtn: 'Գրել Telegram-ում (@Towmasyannn)',
+            orderPrefix: 'Պատվեր՝ ',
+            totalLabel: 'Ընդամենը',
+            sizeLabel: 'Հագուստի չափս',
+            capSizeLabel: 'Գլխարկի չափս',
+            phoneModelLabel: 'Հեռախոսի մոդել',
+            products: {
+                1: { title: 'Բաժակ Vice City', desc: '330 մլ տարողությամբ կերամիկական բաժակ Vice City-ի մայրամուտի պրինտով։ Դիմացկուն փայլուն տպագրություն։' },
+                2: { title: 'Հուդի Leonidas', desc: 'Խիտ 100% բարձրորակ բամբակ։ Փափուկ ներքին շերտ, հարմարավետ գլխարկ, առաձգական եզրեր և Leonidas պրինտ։' },
+                3: { title: 'Պատյան Lucia', desc: 'Բարակ և թեթև հարվածադիմացկուն պատյան՝ տեսախցիկի պաշտպանությամբ և վառ Lucia UV-պրինտով։' },
+                4: { title: 'Շապիկ Neon Sunset', desc: '100% շնչող բամբակյա շապիկ՝ գիշերային Vice City-ի դետալավորված նեոնային պրինտով։' },
+                5: { title: 'Գլխարկ Ocean Beach', desc: 'Թեթև բամբակյա կեպի՝ Ocean Beach ծավալուն ասեղնագործությամբ, VI լոգոյով և կարգավորվող ճարմանդով։' },
+                6: { title: 'Պաստառ GTA VI Collector', desc: 'Կոլեկցիոն պաստառ՝ 50×70 սմ չափսով։ Խիտ թուղթ, բարձր հստակություն և հագեցած գույներ։' }
+            }
+        },
+        en: {
+            brandSub: 'Vice City Merch Drop',
+            cart: 'Cart',
+            heroTag: 'Leonida Edition',
+            heroTitle: 'Merch & Collector Drops from Vice City',
+            heroDesc: 'Limited streetwear, accessories, and decor inspired by Leonida with card details and Telegram contact.',
+            statFans: 'Franchise Fans',
+            statDrop: 'Global Drop',
+            catAll: 'All Items',
+            catClothing: 'Clothing',
+            catAccessories: 'Accessories',
+            catPhone: 'Phone Cases',
+            catHats: 'Headwear',
+            catDecor: 'Decor',
+            searchPlaceholder: 'Search catalog...',
+            inStock: 'In Stock',
+            addToCart: 'Add to Cart',
+            buy: 'Buy Now',
+            nothingFound: 'No items matched your search',
+            cartEmpty: 'Your cart is empty — add items from the catalog',
+            selectAll: 'Select all',
+            selectedCount: (n) => `Selected: ${n} pcs`,
+            summaryItems: (n) => `Items (${n} pcs)`,
+            delivery: 'Shipping',
+            free: 'Free',
+            totalToPay: 'Total',
+            checkoutBtn: 'Proceed to Payment',
+            deliveryWarehouse: 'Warehouse dispatch',
+            perUnit: 'ea',
+            itemsWord: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+            payTitle: 'Payment & Contact',
+            payNote: 'Copy the Telcell / AEB Visa card number and message @Towmasyannn on Telegram.',
+            cardLabel: 'Telcell / AEB Visa Card',
+            copyBtn: 'Copy',
+            copiedBtn: 'Copied',
+            tgBtn: 'Message on Telegram (@Towmasyannn)',
+            orderPrefix: 'Order: ',
+            totalLabel: 'Total',
+            sizeLabel: 'Clothing Size',
+            capSizeLabel: 'Cap Size',
+            phoneModelLabel: 'Phone Model',
+            products: {
+                1: { title: 'Vice City Mug', desc: '330 ml ceramic mug featuring a Vice City sunset graphic. Vibrant glossy print built to last.' },
+                2: { title: 'Leonidas Hoodie', desc: 'Heavyweight 100% cotton hoodie with soft interior, cozy hood, ribbed cuffs, and Leonidas print.' },
+                3: { title: 'Lucia Phone Case', desc: 'Slim lightweight protective case with raised camera bezel and vivid Lucia UV artwork.' },
+                4: { title: 'Neon Sunset Tee', desc: '100% breathable cotton tee with detailed neon Vice City night artwork. Holds shape after wash.' },
+                5: { title: 'Ocean Beach Cap', desc: 'Lightweight cotton cap with raised Ocean Beach embroidery, VI side mark, and adjustable strap.' },
+                6: { title: 'GTA VI Collector Poster', desc: '50×70 cm collector poster printed on thick coated stock with crisp detail and rich colors.' }
+            }
+        }
+    };
+
+    const topPhoneModels = [
+        'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16',
+        'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15',
+        'iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14',
+        'iPhone 13', 'iPhone 12', 'iPhone 11',
+        'Samsung Galaxy S24 Ultra', 'Samsung Galaxy S24',
+        'Samsung Galaxy S23 Ultra', 'Samsung Galaxy S23', 'Samsung Galaxy A55',
+        'Xiaomi Redmi Note 13 Pro', 'Xiaomi 14', 'Google Pixel 8 Pro'
+    ];
+
+    const products = [
+        { id: 1, categoryKey: 'catAccessories', categoryDefault: 'Аксессуары', price: 12.00, image: 'img/mug.png', optionType: null },
+        { id: 2, categoryKey: 'catClothing', categoryDefault: 'Одежда', price: 39.00, image: 'img/hoodie.png', optionType: 'size', optionLabelKey: 'sizeLabel', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], defaultOption: 'L' },
+        { id: 3, categoryKey: 'catPhone', categoryDefault: 'Для телефона', price: 9.00, image: 'img/case.png', optionType: 'phone', optionLabelKey: 'phoneModelLabel', options: topPhoneModels, defaultOption: 'iPhone 15 Pro Max' },
+        { id: 4, categoryKey: 'catClothing', categoryDefault: 'Одежда', price: 19.00, image: 'img/tshirt.png', optionType: 'size', optionLabelKey: 'sizeLabel', options: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], defaultOption: 'L' },
+        { id: 5, categoryKey: 'catHats', categoryDefault: 'Головные уборы', price: 14.00, image: 'img/cap.png', optionType: 'size', optionLabelKey: 'capSizeLabel', options: ['One Size (55–60 см)', 'S/M (54–57 см)', 'L/XL (58–61 см)'], defaultOption: 'One Size (55–60 см)' },
+        { id: 6, categoryKey: 'catDecor', categoryDefault: 'Интерьер', price: 11.00, image: 'img/poster.png', optionType: null }
+    ];
+
+    let currentLang = 'ru';
+    let currentOrderText = '';
+    const selectedOptions = {};
+    products.forEach(p => { if (p.defaultOption) selectedOptions[p.id] = p.defaultOption; });
+
+    let cart = [];
+    let activeCategory = 'all';
+
+    function t() { return i18n[currentLang] || i18n.ru; }
+    function getProductTitle(id) { return t().products[id]?.title || i18n.ru.products[id].title; }
+    function getProductDesc(id) { return t().products[id]?.desc || i18n.ru.products[id].desc; }
+    function getCategoryLabel(catKey) { return t()[catKey] || i18n.ru[catKey]; }
+    function formatMoney(num) { return '$' + num.toFixed(2); }
+
+    function setLanguage(lang) {
+        currentLang = i18n[lang] ? lang : 'ru';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = 'ltr';
+        applyTranslations();
+        renderProducts();
+        renderCartItems();
+        updateCartUI();
+        updateTelegramLink();
+    }
+
+    function applyTranslations() {
+        const dict = t();
+        document.getElementById('brandSub').innerText = dict.brandSub;
+        document.getElementById('cartBtnLabel').innerText = dict.cart;
+        document.getElementById('heroTag').innerText = dict.heroTag;
+        document.getElementById('heroTitle').innerText = dict.heroTitle;
+        document.getElementById('heroDesc').innerText = dict.heroDesc;
+        document.getElementById('statFansLabel').innerText = dict.statFans;
+        document.getElementById('statDropLabel').innerText = dict.statDrop;
+
+        const filterMap = {
+            all: dict.catAll,
+            'Одежда': dict.catClothing,
+            'Аксессуары': dict.catAccessories,
+            'Для телефона': dict.catPhone,
+            'Головные уборы': dict.catHats,
+            'Интерьер': dict.catDecor
+        };
+        document.querySelectorAll('#categoryFilters .filter-btn').forEach(btn => {
+            const cat = btn.getAttribute('data-category');
+            if (filterMap[cat]) btn.innerText = filterMap[cat];
+        });
+
+        document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
+        document.getElementById('wbModalTitle').innerText = dict.cart;
+        document.getElementById('wbSelectAllLabel').innerText = dict.selectAll;
+        document.getElementById('wbDeliveryLabel').innerText = dict.delivery;
+        document.getElementById('wbFreeDeliveryValue').innerText = dict.free;
+        document.getElementById('wbTotalLabel').innerText = dict.totalToPay;
+        document.getElementById('checkoutCartBtn').innerText = dict.checkoutBtn;
+
+        document.getElementById('payModalTitle').innerText = dict.payTitle;
+        document.getElementById('payNoteText').innerText = dict.payNote;
+        document.getElementById('cardLabel').innerText = dict.cardLabel;
+        document.getElementById('cardNumberText').innerText = CARD_NUMBER;
+        document.getElementById('copyCardBtn').innerText = dict.copyBtn;
+        document.getElementById('tgContactBtn').innerText = dict.tgBtn;
+    }
+
+    function updateTelegramLink() {
+        const msg = encodeURIComponent(currentOrderText ? `${currentOrderText} | Карта: ${CARD_NUMBER}` : `Привет, по заказу с сайта GTA VI STORE`);
+        document.getElementById('tgContactBtn').href = `https://t.me/${TG_USERNAME}?text=${msg}`;
+    }
+
+    function copyCardNumber() {
+        const cleanNumber = CARD_NUMBER.replace(/\s+/g, '');
+        const btn = document.getElementById('copyCardBtn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanNumber).catch(() => {});
+        }
+        btn.innerText = t().copiedBtn;
+        setTimeout(() => { btn.innerText = t().copyBtn; }, 1800);
+    }
+
+    function setCategory(category, btnEl) {
+        activeCategory = category;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        renderProducts();
+    }
+
+    function selectSize(productId, value, btnEl) {
+        selectedOptions[productId] = value;
+        const parent = btnEl.parentElement;
+        parent.querySelectorAll('.size-pill').forEach(el => el.classList.remove('active'));
+        btnEl.classList.add('active');
+    }
+
+    function selectPhoneModel(productId, value) { selectedOptions[productId] = value; }
+    function getProductVariantText(productId) { const val = selectedOptions[productId]; return val ? ` (${val})` : ''; }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+        const dict = t();
+
+        const filtered = products.filter(p => {
+            const matchesCategory = activeCategory === 'all' || p.categoryDefault === activeCategory;
+            const title = getProductTitle(p.id).toLowerCase();
+            const desc = getProductDesc(p.id).toLowerCase();
+            const catText = getCategoryLabel(p.categoryKey).toLowerCase();
+            const matchesQuery = !query || title.includes(query) || desc.includes(query) || catText.includes(query);
+            return matchesCategory && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div class="empty-cart" style="grid-column: 1 / -1;">${dict.nothingFound}</div>`;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(p => {
+            const title = getProductTitle(p.id);
+            const desc = getProductDesc(p.id);
+            const catText = getCategoryLabel(p.categoryKey);
+
+            const mediaHtml = p.image
+                ? `<img src="${p.image}" alt="${title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;">GTA VI</div>`
+                : `<div class="img-placeholder">GTA VI</div>`;
+
+            let variantHtml = '';
+            if (p.optionType === 'size') {
+                const currentVal = selectedOptions[p.id];
+                variantHtml = `
+                    <div class="variant-block">
+                        <span class="variant-label">${dict[p.optionLabelKey]}:</span>
+                        <div class="size-pills">
+                            ${p.options.map(opt => `
+                                <button type="button"
+                                    class="size-pill ${opt === currentVal ? 'active' : ''}"
+                                    onclick="selectSize(${p.id}, '${opt}', this)">${opt}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (p.optionType === 'phone') {
+                const currentVal = selectedOptions[p.id];
+                variantHtml = `
+                    <div class="variant-block">
+                        <label class="variant-label" for="phoneSelect-${p.id}">${dict[p.optionLabelKey]}:</label>
+                        <select id="phoneSelect-${p.id}" class="model-select" onchange="selectPhoneModel(${p.id}, this.value)">
+                            ${p.options.map(model => `
+                                <option value="${model}" ${model === currentVal ? 'selected' : ''}>${model}</option>
+                            `).join('')}
+                        </select>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="product-card">
+                    <div class="img-box">${mediaHtml}</div>
+                    <div class="info">
+                        <div>
+                            <div class="category">${catText}</div>
+                            <h3>${title}</h3>
+                            <p class="product-desc">${desc}</p>
+                            ${variantHtml}
+                        </div>
+                        <div>
+                            <div class="price-row">
+                                <span class="price">${formatMoney(p.price)}</span>
+                                <span class="stock-tag">${dict.inStock}</span>
+                            </div>
+                            <div class="card-actions" style="margin-top: 12px;">
+                                <button class="cart-add-btn" onclick="addToCart(${p.id})">${dict.addToCart}</button>
+                                <button class="buy-btn" onclick="buyNow(${p.id})">${dict.buy}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function buyNow(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        const variant = getProductVariantText(productId);
+        openModal(`${getProductTitle(product.id)}${variant} — ${formatMoney(product.price)}`);
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const chosenOption = selectedOptions[productId] || '';
+        const cartKey = `${productId}__${chosenOption}`;
+
+        const existing = cart.find(item => item.cartKey === cartKey);
+        if (existing) {
+            existing.qty += 1;
+            existing.checked = true;
+        } else {
+            cart.push({
+                cartKey,
+                id: product.id,
+                price: product.price,
+                image: product.image,
+                option: chosenOption,
+                qty: 1,
+                checked: true
+            });
+        }
+        updateCartUI();
+    }
+
+    function toggleItemChecked(cartKey, checked) {
+        const item = cart.find(i => i.cartKey === cartKey);
+        if (!item) return;
+        item.checked = checked;
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function toggleSelectAll(checked) {
+        cart.forEach(item => { item.checked = checked; });
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function changeQty(cartKey, delta) {
+        const item = cart.find(i => i.cartKey === cartKey);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function removeFromCart(cartKey) {
+        cart = cart.filter(i => i.cartKey !== cartKey);
+        updateCartUI();
+        renderCartItems();
+    }
+
+    function updateCartUI() {
+        const dict = t();
+        const totalBadgeCount = cart.reduce((sum, item) => sum + item.qty, 0);
+        const selectedItems = cart.filter(item => item.checked);
+        const selectedQty = selectedItems.reduce((sum, item) => sum + item.qty, 0);
+        const selectedSum = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        document.getElementById('cartCount').innerText = totalBadgeCount;
+        document.getElementById('wbItemsCountText').innerText = dict.itemsWord(totalBadgeCount);
+        document.getElementById('wbSummaryItemsLabel').innerHTML = `${dict.summaryItems(selectedQty).replace(String(selectedQty), '<span id="wbSummaryCount">' + selectedQty + '</span>')}`;
+        document.getElementById('wbSubtotal').innerText = formatMoney(selectedSum);
+        document.getElementById('cartTotal').innerText = formatMoney(selectedSum);
+        document.getElementById('wbSelectedHint').innerText = dict.selectedCount(selectedQty);
+
+        const selectAllBar = document.getElementById('wbSelectAllBar');
+        const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+        if (cart.length > 0) {
+            selectAllBar.style.display = 'flex';
+            selectAllCheckbox.checked = cart.every(item => item.checked);
+        } else {
+            selectAllBar.style.display = 'none';
+        }
+
+        document.getElementById('checkoutCartBtn').disabled = selectedItems.length === 0;
+    }
+
+    function renderCartItems() {
+        const dict = t();
+        const container = document.getElementById('cartItems');
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="empty-cart">${dict.cartEmpty}</div>`;
+            return;
+        }
+
+        container.innerHTML = cart.map(item => {
+            const title = getProductTitle(item.id);
+            const thumbHtml = item.image
+                ? `<img src="${item.image}" alt="${title}" class="wb-thumb" onerror="this.outerHTML='<div class=\\'wb-thumb-fallback\\'>GTA VI</div>';">`
+                : `<div class="wb-thumb-fallback">GTA VI</div>`;
+
+            return `
+                <div class="wb-item-card ${item.checked ? '' : 'unchecked'}">
+                    <input type="checkbox"
+                        class="wb-checkbox"
+                        ${item.checked ? 'checked' : ''}
+                        onchange="toggleItemChecked('${item.cartKey}', this.checked)">
+                    ${thumbHtml}
+                    <div class="wb-item-body">
+                        <div class="wb-item-top">
+                            <div>
+                                <span class="wb-item-price">${formatMoney(item.price * item.qty)}</span>
+                                <span class="wb-item-unit">${formatMoney(item.price)} / ${dict.perUnit}</span>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart('${item.cartKey}')" title="Удалить">&times;</button>
+                        </div>
+                        <div class="wb-item-title">${title}</div>
+                        ${item.option ? `<div class="wb-item-meta">${item.option}</div>` : ''}
+                        <div class="wb-item-bottom">
+                            <span class="wb-delivery-note">${dict.deliveryWarehouse}</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
+                                <span class="qty-val">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openCart() {
+        renderCartItems();
+        updateCartUI();
+        document.getElementById('cartModal').style.display = 'flex';
+    }
+
+    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+
+    function checkoutCart() {
+        const selectedItems = cart.filter(item => item.checked);
+        if (selectedItems.length === 0) return;
+        const summary = selectedItems.map(i => `${getProductTitle(i.id)}${i.option ? ' [' + i.option + ']' : ''} x${i.qty}`).join(', ');
+        const totalSum = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+        closeCart();
+        openModal(`${summary} — ${t().totalLabel}: ${formatMoney(totalSum)}`);
+    }
+
+    function openModal(item) {
+        currentOrderText = t().orderPrefix + item;
+        document.getElementById('productName').innerText = currentOrderText;
+        document.getElementById('copyCardBtn').innerText = t().copyBtn;
+        updateTelegramLink();
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('paymentModal').style.display = 'none'; }
+
+    applyTranslations();
+    renderProducts();
+    updateCartUI();
+</script>
+
+</body>
+</html>
